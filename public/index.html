@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Memories Newsletter</title>
+    <link rel="stylesheet" href="/styles/app.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav">
+        <a href="/" class="brand">Memories Newsletter</a>
+        <div class="nav-links">
+          <a href="#submit">Submit</a>
+          <a href="#recipients">Emails</a>
+          <a href="#preview">Preview</a>
+        </div>
+      </nav>
+      <section class="hero">
+        <p class="eyebrow">Weekly family and community updates</p>
+        <h1>Collect photos, captions, and highlights into one beautiful newsletter.</h1>
+        <p>
+          Each person can share what they did that week, add photo memories, and send the
+          compiled newsletter to everyone on the recipient list.
+        </p>
+      </section>
+    </header>
+
+    <main class="layout">
+      <section class="panel" id="submit">
+        <div class="section-heading">
+          <p class="eyebrow">Step 1</p>
+          <h2>Submit weekly memories</h2>
+          <p>Add a person's highlight summary plus any photos and captions from the week.</p>
+        </div>
+
+        <form id="memory-form" class="stack">
+          <div class="field-grid">
+            <label>
+              Person name
+              <input name="personName" type="text" placeholder="Avery" required />
+            </label>
+            <label>
+              Person email <span class="hint">optional</span>
+              <input name="personEmail" type="email" placeholder="avery@example.com" />
+            </label>
+            <label>
+              Week
+              <input class="week-input" name="week" type="text" pattern="\d{4}-W\d{2}" required />
+            </label>
+          </div>
+
+          <label>
+            Highlights
+            <textarea
+              name="highlightSummary"
+              rows="5"
+              placeholder="What happened this week? Big moments, small wins, favorite memories..."
+            ></textarea>
+          </label>
+
+          <div class="photo-upload">
+            <div class="section-heading compact">
+              <h3>Photos and captions</h3>
+              <p>Attach photos and write the caption that should appear under each one.</p>
+            </div>
+            <div id="photo-fields" class="photo-fields"></div>
+            <button type="button" class="secondary-button" id="add-photo">Add another photo</button>
+          </div>
+
+          <button class="primary-button" type="submit">Save memory</button>
+          <p class="form-status" id="memory-status" role="status"></p>
+        </form>
+      </section>
+
+      <aside class="panel" id="recipients">
+        <div class="section-heading">
+          <p class="eyebrow">Step 2</p>
+          <h2>Email recipients</h2>
+          <p>Everyone listed here receives the newsletter when it is sent.</p>
+        </div>
+
+        <form id="recipient-form" class="stack compact-form">
+          <label>
+            Name
+            <input name="name" type="text" placeholder="Grandma Jo" required />
+          </label>
+          <label>
+            Email
+            <input name="email" type="email" placeholder="jo@example.com" required />
+          </label>
+          <button class="secondary-button" type="submit">Add recipient</button>
+          <p class="form-status" id="recipient-status" role="status"></p>
+        </form>
+
+        <ul class="recipient-list" id="recipient-list"></ul>
+      </aside>
+
+      <section class="panel wide" id="preview">
+        <div class="section-heading">
+          <p class="eyebrow">Step 3</p>
+          <h2>Preview and send</h2>
+          <p>Review the compiled newsletter for the selected week before sending.</p>
+        </div>
+
+        <div class="toolbar">
+          <label>
+            Week
+            <input class="week-input" id="preview-week" type="text" pattern="\d{4}-W\d{2}" />
+          </label>
+          <label class="grow">
+            Subject <span class="hint">optional override</span>
+            <input id="subject" type="text" placeholder="Weekly Memories Newsletter" />
+          </label>
+          <button type="button" class="secondary-button" id="refresh-preview">Refresh preview</button>
+          <button type="button" class="primary-button" id="send-newsletter">Send newsletter</button>
+        </div>
+        <p class="form-status" id="preview-status" role="status"></p>
+        <iframe title="Newsletter preview" id="newsletter-preview"></iframe>
+      </section>
+    </main>
+
+    <template id="photo-row-template">
+      <div class="photo-row">
+        <label>
+          Photo
+          <input name="photos" type="file" accept="image/*" />
+        </label>
+        <label>
+          Caption
+          <input name="photoCaptions" type="text" placeholder="Caption for this photo" />
+        </label>
+        <button type="button" class="icon-button remove-photo" aria-label="Remove photo">x</button>
+      </div>
+    </template>
+
+    <script type="module" src="/scripts/app.js"></script>
+  </body>
+</html>
